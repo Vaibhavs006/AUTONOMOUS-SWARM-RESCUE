@@ -558,12 +558,6 @@ class UIEngine:
         tiles_discovered = [state.agent_explore_stats[a.id]["tiles"] for a in agents]
         total_moves = [state.agent_explore_stats[a.id]["moves"] for a in agents]
         
-        # Efficiency = tiles / moves (avoid division by zero)
-        efficiency = [
-            (tiles_discovered[i] / max(1, total_moves[i])) * 100 
-            for i in range(len(agents))
-        ]
-        
         fig = go.Figure()
         
         # Bar 1: Tiles discovered
