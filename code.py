@@ -252,7 +252,7 @@ class SwarmController:
                         node_id=agent.id,
                         pos=agent.pos,
                         event_type="CONNECTION_LOST",
-                        message=f"Lost comms link; routing unavailable",
+                        message="Lost comms link; routing unavailable",
                         severity="WARNING"
                     )
             else:
@@ -262,7 +262,7 @@ class SwarmController:
                         node_id=agent.id,
                         pos=agent.pos,
                         event_type="CONNECTION_RESTORED",
-                        message=f"Comms link re-established",
+                        message="Comms link re-established",
                         severity="INFO"
                     )
                 agent.isolation_timer = max(0, agent.isolation_timer - 2)
@@ -275,7 +275,7 @@ class SwarmController:
                     node_id=agent.id,
                     pos=agent.pos,
                     event_type="FAILSAFE_TRIGGERED",
-                    message=f"Isolation timeout exceeded; entering RECONNECT state",
+                    message="Isolation timeout exceeded; entering RECONNECT state",
                     severity="CRITICAL"
                 )
 
@@ -301,7 +301,7 @@ class SwarmController:
                         node_id=agent.id,
                         pos=agent.pos,
                         event_type="RECONNECT_SUCCESS",
-                        message=f"Successfully returned to base; resuming EXPLORE",
+                        message="Successfully returned to base; resuming EXPLORE",
                         severity="INFO"
                     )
             else:
@@ -341,7 +341,7 @@ class SwarmController:
                         node_id=agent.id,
                         pos=next_pos,
                         event_type="EXPLORE",
-                        message=f"Discovered frontier tile",
+                        message="Discovered frontier tile",
                         severity="INFO"
                     )
             
@@ -753,7 +753,7 @@ def main():
         st.markdown("**Map Legend**")
         leg_col1, leg_col2, leg_col3 = st.columns(3)
         leg_col1.markdown(f"🟩 <span style='color:{CONFIG.COLOR_PRIMARY}'>Explored</span>", unsafe_allow_html=True)
-        leg_col2.markdown(f"⬛ <span style='color:#0f2b5c'>Walls</span>", unsafe_allow_html=True)
+        leg_col2.markdown("⬛ <span style='color:#0f2b5c'>Walls</span>", unsafe_allow_html=True)
         leg_col3.markdown(f"🔵 <span style='color:{CONFIG.COLOR_SECONDARY}'>Base Hub</span>", unsafe_allow_html=True)
         
         leg_col1b, leg_col2b, leg_col3b = st.columns(3)
